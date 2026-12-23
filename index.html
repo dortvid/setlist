@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>~*~ NILS KEPPEL - Die inoffizielle Homepage ~*~</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
 <style>
   /* nur das Noetigste. Der Rest ist ehrliches HTML von 2001. */
   canvas { display: block; width: 100%; background: #000; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
@@ -21,13 +22,13 @@
 <body bgcolor="#000000" text="#00FF00" link="#0000FF" vlink="#800080">
 <center>
 
-<font face="Comic Sans MS, Comic Sans, cursive" color="#FFFF00" size="2">
+<font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" color="#FFFF00" size="2">
 <marquee scrollamount="5">+++ du bist auf einem nils keppel konzert +++ du schwitzt +++ es ist laut +++ da vorne schrammeln ein paar typen +++ du bist müde +++ und traurig +++ du möchtest, dass es aufhört +++ aber es wird noch lauter +++ und wilder +++ jemand kippt dir bier in den nacken +++ und dann spielt nils dein lieblingslied +++ alles in dir dreht sich +++ du verliebst dich +++ nicht nur in die musik +++ auch in diesen süßen bassisten .... +++ er guckt nicht mal her +++ er guckt auf seine schuhe +++ du willst ihm alles geben +++ zum beispiel 650 euro +++</marquee>
 </font>
 
 <font face="Impact, Arial Black, sans-serif" color="#FF0000" size="7">NILS KEPPEL</font><br>
 <font face="Times New Roman, serif" color="#FF00FF" size="4"><i>Post-Punk seit 1983 (gefühlt)</i></font>
-<font face="Comic Sans MS, cursive" color="#00FFFF" size="2" class="blink"><b>&nbsp;NEU!</b></font>
+<font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" color="#00FFFF" size="2" class="blink"><b>&nbsp;NEU!</b></font>
 <br><br>
 
 <!-- ================= PAINT-FENSTER ================= -->
@@ -58,11 +59,11 @@
 
 <br>
 <table border="2" bordercolor="#FF00FF" cellpadding="6" cellspacing="0" width="100%" style="max-width:680px">
-  <tr><td bgcolor="#000080"><font face="Comic Sans MS, cursive" color="#FFFF00" size="3"><b>~ Deine Fundsachen (<span id="invcnt">0</span>/3) ~</b></font></td></tr>
+  <tr><td bgcolor="#000080"><font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" color="#FFFF00" size="3"><b>~ Deine Fundsachen (<span id="invcnt">0</span>/3) ~</b></font></td></tr>
   <tr><td bgcolor="#FFFFFF" align="left"><font face="Times New Roman, serif" size="3" color="#000000"><span id="inv"><i>Noch nichts gefunden.</i></span></font></td></tr>
 </table>
 <br>
-<font face="Comic Sans MS, cursive" size="2" color="#00FF00">
+<font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" size="2" color="#00FF00">
   Steuerung: Pfeiltasten oder W A S D &nbsp;|&nbsp; Handy: Knöpfe oder aufs Bild tippen (links / mitte / rechts)<br>
   <a href="#" id="snd"><font color="#00FFFF">[ Ton: AN ]</font></a>
 </font>
@@ -397,7 +398,7 @@ function pick(p) {
     "Du hebst die Setlist auf.<br><br><b>Moment.</b> Das ist gar keine Setlist.<br><br>" +
     '<center><font face="Impact, Arial Black, sans-serif" size="6" color="#FF0000">RECHNUNG</font><br>' +
     "Nr. " + v.nr + "<br><b>Bass bei: " + v.gig + "</b><br>" +
-    '<font face="Comic Sans MS, cursive" size="6" color="#0000FF"><b>' + v.eur + ",- EUR</b></font><br><br>" +
+    '<font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" size="6" color="#0000FF"><b>' + v.eur + ",- EUR</b></font><br><br>" +
     '<a href="' + v.file + '" download><b>&gt;&gt; Rechnung herunterladen (PDF) &lt;&lt;</b></a></center></font>';
   $("dlg").style.display = "table";
   $("status").textContent = found === 1 ? "1 von 3. Du fühlst dich beobachtet. (Es ist das Finanzamt.)" : found === 2 ? "2 von 3. Die Beine kommen näher." : "Alle 3 gefunden.";
@@ -410,7 +411,7 @@ function finale() {
   }
   $("dtitle").textContent = "Sie haben 3 neue Rechnungen";
   $("dbody").innerHTML = FONT +
-    '<center><font face="Comic Sans MS, cursive" size="4" color="#FF00FF"><b class="blink">!!! GEWONNEN !!!</b></font><br><br>' +
+    '<center><font face="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, sans-serif" size="4" color="#FF00FF"><b class="blink">!!! GEWONNEN !!!</b></font><br><br>' +
     "Du hast alle 3 Setlisten gefunden.<br>Leider waren es Rechnungen.<br><br>" +
     '<font face="Impact, Arial Black, sans-serif" size="6" color="#FF0000">' + sum + ",- EUR</font><br><br></center>" +
     links + "<br><center>Die IBAN steht drauf.<br>Danke, Chef!<br><i>- dein Bassist</i></center></font>";

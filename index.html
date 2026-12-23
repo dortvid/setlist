@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>~*~ NILS KEPPEL - Die inoffizielle Homepage ~*~</title>
+<style>
+  /* nur das Noetigste. Der Rest ist ehrliches HTML von 2001. */
+  canvas { display: block; width: 100%; background: #000; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
+  .blink { animation: bl 1s steps(1) infinite; } @keyframes bl { 50% { visibility: hidden; } }
+  .win  { background: #c0c0c0; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff; }
+  .sunk { border: 2px solid; border-color: #808080 #ffffff #ffffff #808080; }
+  .btn  { background: #c0c0c0; border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff; color: #000;
+          font: bold 14px "MS Sans Serif", Arial, sans-serif; padding: 8px 12px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .btn:active { border-color: #404040 #ffffff #ffffff #404040; }
+  .ui { font: 12px "MS Sans Serif", Arial, sans-serif; color: #000; }
+  #dlg { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: none; z-index: 9; }
+</style>
+</head>
+<body bgcolor="#000000" text="#00FF00" link="#0000FF" vlink="#800080">
+<center>
+
+<font face="Comic Sans MS, Comic Sans, cursive" color="#FFFF00" size="2">
+<marquee scrollamount="5">+++ du bist auf einem nils keppel konzert +++ du schwitzt +++ es ist laut +++ da vorne schrammeln ein paar typen +++ du bist müde +++ und traurig +++ du möchtest, dass es aufhört +++ aber es wird noch lauter +++ und wilder +++ jemand kippt dir bier in den nacken +++ und dann spielt nils dein lieblingslied +++ alles in dir dreht sich +++ du verliebst dich +++ nicht nur in die musik +++ auch in diesen süßen bassisten .... +++ er guckt nicht mal her +++ er guckt auf seine schuhe +++ du willst ihm alles geben +++ zum beispiel 650 euro +++</marquee>
+</font>
+
+<font face="Impact, Arial Black, sans-serif" color="#FF0000" size="7">NILS KEPPEL</font><br>
+<font face="Times New Roman, serif" color="#FF00FF" size="4"><i>Post-Punk seit 1983 (gefühlt)</i></font>
+<font face="Comic Sans MS, cursive" color="#00FFFF" size="2" class="blink"><b>&nbsp;NEU!</b></font>
+<br><br>
+
+<!-- ================= PAINT-FENSTER ================= -->
+<table class="win" cellpadding="0" cellspacing="2" width="100%" style="max-width:680px">
+  <tr><td bgcolor="#000080"><font face="MS Sans Serif, Arial, sans-serif" color="#FFFFFF" size="2"><b>&nbsp;<span id="wintitle">konzert.bmp</span> - Paint</b></font></td></tr>
+  <tr><td class="ui">&nbsp;<u>D</u>atei&nbsp;&nbsp; <u>B</u>earbeiten&nbsp;&nbsp; <u>A</u>nsicht&nbsp;&nbsp; B<u>i</u>ld&nbsp;&nbsp; <u>F</u>arben&nbsp;&nbsp; <u>?</u></td></tr>
+  <tr><td class="sunk"><canvas id="cv" width="320" height="200"></canvas></td></tr>
+  <tr><td>
+    <table cellpadding="0" cellspacing="1" id="palette"><tr></tr><tr></tr></table>
+  </td></tr>
+  <tr><td class="sunk ui" style="padding:3px"><span id="status">Das Konzert ist vorbei. Das Publikum will Souvenirs. Nils hat noch 3 Setlisten.</span></td></tr>
+  <tr><td align="center" style="padding:6px">
+    <div id="ui1"><button class="btn" id="throw">Setlist ins Publikum werfen</button></div>
+    <table id="ui2" cellpadding="2" cellspacing="0" style="display:none">
+      <tr>
+        <td><button class="btn" data-k="left">&lt;&lt; drehen</button></td>
+        <td><button class="btn" data-k="up">VOR</button></td>
+        <td><button class="btn" data-k="right">drehen &gt;&gt;</button></td>
+      </tr>
+      <tr>
+        <td class="ui" align="center">Setlisten: <b><span id="cnt">0</span>/3</b></td>
+        <td><button class="btn" data-k="down">ZURÜCK</button></td>
+        <td class="ui" align="center">Blickrichtung: <b><span id="peil">KALT</span></b></td>
+      </tr>
+    </table>
+  </td></tr>
+</table>
+
+<br>
+<table border="2" bordercolor="#FF00FF" cellpadding="6" cellspacing="0" width="100%" style="max-width:680px">
+  <tr><td bgcolor="#000080"><font face="Comic Sans MS, cursive" color="#FFFF00" size="3"><b>~ Deine Fundsachen (<span id="invcnt">0</span>/3) ~</b></font></td></tr>
+  <tr><td bgcolor="#FFFFFF" align="left"><font face="Times New Roman, serif" size="3" color="#000000"><span id="inv"><i>Noch nichts gefunden.</i></span></font></td></tr>
+</table>
+<br>
+<font face="Comic Sans MS, cursive" size="2" color="#00FF00">
+  Steuerung: Pfeiltasten oder W A S D &nbsp;|&nbsp; Handy: Knöpfe oder aufs Bild tippen (links / mitte / rechts)<br>
+  <a href="#" id="snd"><font color="#00FFFF">[ Ton: AN ]</font></a>
+</font>
+<br><br>
+<table border="1" bordercolor="#00FF00" cellpadding="4"><tr><td bgcolor="#000000">
+  <font face="Courier New, monospace" color="#00FF00" size="2">Du bist Besucher Nr. <b>0000001</b></font>
+</td></tr></table>
+<br>
+<font face="Times New Roman, serif" size="1" color="#808080">
+  Diese Seite ist optimiert für Netscape Navigator 4.0 bei 800x600.<br>
+  (c) 2001 Webmaster: der Bassist &nbsp;|&nbsp; Impressum: siehe Rechnung
+</font>
+</center>
+
+<!-- ================= DIALOG ================= -->
+<table id="dlg" cellpadding="0" cellspacing="0"><tr><td align="center" valign="middle">
+  <table class="win" cellpadding="0" cellspacing="2" width="300">
+    <tr><td bgcolor="#000080"><font face="MS Sans Serif, Arial, sans-serif" color="#FFFFFF" size="2"><b>&nbsp;<span id="dtitle">Setlist.exe</span></b></font></td></tr>
+    <tr><td style="padding:12px" id="dbody"></td></tr>
+    <tr><td align="center" style="padding:0 0 10px 0"><button class="btn" id="dok" style="touch-action:auto">&nbsp;&nbsp;OK&nbsp;&nbsp;</button></td></tr>
+  </table>
+</td></tr></table>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var rnd = function (a, b) { return a + Math.random() * (b - a); };
+var cv = $("cv"), g = cv.getContext("2d");
+g.imageSmoothingEnabled = false;
+
+var INVOICES = [
+  { nr: "017/2026", gig: "Tag am See Festival, Olpe", eur: 250, file: "Rechnung-017-Tag-am-See-Olpe.pdf" },
+  { nr: "018/2026", gig: "München",                   eur: 150, file: "Rechnung-018-Muenchen.pdf" },
+  { nr: "019/2026", gig: "Nürnberg Pop Festival",     eur: 250, file: "Rechnung-019-Nuernberg-Pop.pdf" }
+];
+
+/* ---------- Deko: Sternenhimmel-Kachel + Paint-Palette ---------- */
+(function () {
+  var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d");
+  x.fillStyle = "#000"; x.fillRect(0, 0, 64, 64);
+  var cols = ["#fff", "#ff0", "#0ff", "#f0f", "#808080"];
+  for (var i = 0; i < 14; i++) { x.fillStyle = cols[i % 5]; x.fillRect(rnd(0, 63) | 0, rnd(0, 63) | 0, 1, 1); }
+  x.fillStyle = "#fff"; x.fillRect(20, 30, 3, 1); x.fillRect(21, 29, 1, 3);
+  document.body.style.backgroundImage = "url(" + c.toDataURL() + ")";
+  var pal = ["#000000","#808080","#800000","#808000","#008000","#008080","#000080","#800080","#808040","#004040","#0080ff","#004080","#4000ff","#804000",
+             "#ffffff","#c0c0c0","#ff0000","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff","#ffff80","#00ff80","#80ffff","#8080ff","#ff0080","#ff8040"];
+  var rows = $("palette").rows;
+  for (var p = 0; p < pal.length; p++) {
+    var td = rows[p < 14 ? 0 : 1].insertCell(-1);
+    td.width = 16; td.height = 14; td.bgColor = pal[p]; td.className = "sunk";
+  }
+})();
+
+/* ---------- Ton: der Song ---------- */
+var SONGS = ["wellblech.mp3", "222.mp3", "himmel-ueber-berlin.mp3", "zu-mir-in-der-nacht.mp3"], songNo = 0;
+var soundOn = true, song = new Audio(SONGS[0]);
+song.preload = "auto";
+function nextSong() { songNo = (songNo + 1) % SONGS.length; song.src = SONGS[songNo]; music(); }
+song.addEventListener("ended", nextSong); song.addEventListener("error", function () { setTimeout(nextSong, 1000); });
+function music() { if (soundOn && song.paused) { var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+$("snd").onclick = function (e) {
+  e.preventDefault(); soundOn = !soundOn; if (soundOn) music(); else song.pause();
+  this.firstChild.textContent = "[ Ton: " + (soundOn ? "AN" : "AUS") + " ]";
+};
+
+/* =====================================================================
+   TEIL 1: DAS KONZERT (gemalt, wackelt)
+   ===================================================================== */
+var j = function () { return (Math.random() * 2 - 1) * 0.9; };
+function ln(x1, y1, x2, y2, c, w) { g.strokeStyle = c; g.lineWidth = w || 1; g.beginPath(); g.moveTo(x1 + j(), y1 + j()); g.lineTo(x2 + j(), y2 + j()); g.stroke(); }
+function ball(x, y, r, c, fill) { g.beginPath(); g.arc(x + j(), y + j(), r, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); } g.strokeStyle = c; g.lineWidth = 1; g.stroke(); }
+function label(t, x, y, c) { g.font = "8px Arial, sans-serif"; g.textAlign = "center"; g.fillStyle = "#000"; g.fillText(t, x + 1, y + 1); g.fillStyle = c; g.fillText(t, x, y); }
+function man(x, y, c, hair) { // y = Fuesse
+  var hop = Math.random() < 0.5 ? 0 : -2; y += hop;
+  ball(x, y - 34, 5, c, "#ffff80");
+  if (hair) for (var i = -4; i <= 4; i += 2) ln(x + i, y - 38, x + i * 1.6, y - 44, hair, 1);
+  ln(x, y - 29, x, y - 12, c, 2); ln(x, y - 12, x - 5, y, c, 2); ln(x, y - 12, x + 5, y, c, 2);
+  return y;
+}
+var CROWD = []; for (var ci = 0; ci < 46; ci++) CROWD.push({ x: (ci % 23) * 14 + (ci > 22 ? 7 : 0), y: ci > 22 ? 188 : 172, up: Math.random() < 0.45 });
+var flying = [], thrown = 0, concertTimer = null, frameNo = 0;
+
+function drawConcert() {
+  frameNo++;
+  g.fillStyle = "#000"; g.fillRect(0, 0, 320, 200);
+  g.fillStyle = "#800000"; g.fillRect(0, 0, 320, 22);                       // Vorhang
+  for (var v = 0; v < 320; v += 16) ln(v, 0, v, 22, "#400000", 1);
+  // Scheinwerfer
+  var lc = ["#ff00ff", "#00ffff", "#ffff00"];
+  for (var s = 0; s < 3; s++) if ((frameNo + s) % 3) {
+    g.fillStyle = lc[(s + (frameNo >> 2)) % 3]; g.globalAlpha = 0.22;
+    g.beginPath(); g.moveTo(60 + s * 100, 0); g.lineTo(20 + s * 100 + j() * 8, 128); g.lineTo(100 + s * 100 + j() * 8, 128); g.fill(); g.globalAlpha = 1;
+  }
+  g.fillStyle = "#808080"; g.fillRect(0, 128, 320, 10);                      // Buehnenkante
+  g.fillStyle = "#404040"; g.fillRect(0, 138, 320, 62);
+  label("NILS KEPPEL", 160, 16, "#ffffff");
+
+  // LINUS - Synth (hinten links)
+  var y = man(84, 108, "#00ffff", "#00ffff");
+  g.fillStyle = "#c0c0c0"; g.fillRect(66, y - 22, 36, 5); ln(70, y - 17, 66, y, "#c0c0c0"); ln(98, y - 17, 102, y, "#c0c0c0");
+  for (var kx = 68; kx < 100; kx += 3) ln(kx, y - 22, kx, y - 18, "#000");
+  ln(84, y - 26, 74, y - 21, "#00ffff", 2); ln(84, y - 26, 94, y - 21, "#00ffff", 2);
+  label("LINUS (Synthie)", 84, 120, "#00ffff");
+
+  // DAVID - Schlagzeug (hinten mitte)
+  y = man(170, 100, "#ffff00", null);
+  ball(170, y - 4, 10, "#fff", "#ff0000"); ball(154, y - 14, 5, "#fff", "#c0c0c0"); ball(186, y - 14, 5, "#fff", "#c0c0c0");
+  ln(146, y - 26, 160, y - 24, "#ffff00"); ln(180, y - 24, 194, y - 26, "#ffff00");
+  ln(170, y - 26, 156, y - 18 + j() * 3, "#ffff00", 2); ln(170, y - 26, 184, y - 18 + j() * 3, "#ffff00", 2);
+  label("DAVID (Schlagzeug)", 170, 120, "#ffff00");
+
+  // RAPHAEL - Gitarre (vorne links)
+  y = man(30, 126, "#00ff00", "#00ff00");
+  ln(30, y - 26, 22, y - 18, "#00ff00", 2); ln(30, y - 26, 40, y - 22, "#00ff00", 2);
+  g.fillStyle = "#ff0000"; g.fillRect(20 + j(), y - 22 + j(), 9, 7); ln(28, y - 19, 48, y - 30, "#c0c0c0", 2);
+  label("RAPHAEL (Gitarre)", 40, 148, "#00ff00");
+
+  // NILS - Gesang (vorne mitte)
+  y = man(128, 126, "#ffffff", "#ff00ff");
+  ln(118, y, 118, y - 30, "#c0c0c0"); ball(118, y - 31, 2, "#fff", "#808080");
+  ln(128, y - 26, 119, y - 30, "#ffffff", 2); ln(128, y - 26, 140, y - 36 + j() * 3, "#ffffff", 2);
+  label("NILS (Gesang)", 128, 148, "#ffffff");
+
+  // ICH - Bass (vorne rechts)
+  y = man(262, 126, "#ff8040", null);
+  ln(262, y - 26, 254, y - 18, "#ff8040", 2); ln(262, y - 26, 272, y - 22, "#ff8040", 2);
+  g.fillStyle = "#0000ff"; g.fillRect(251 + j(), y - 22 + j(), 10, 8); ln(260, y - 19, 288, y - 34, "#c0c0c0", 2);
+  label("ICH (Bass, unbezahlt)", 262, 148, "#ff8040");
+  ln(240, 108, 250, 114, "#ff8040"); ln(250, 114, 246, 114, "#ff8040"); ln(250, 114, 249, 110, "#ff8040");
+
+  // fliegende Setlisten
+  for (var i = 0; i < flying.length; i++) {
+    var p = flying[i]; if (p.t < 1) p.t += 0.07;
+    var px = 140 + (p.tx - 140) * p.t, py = 90 + (175 - 90) * p.t - Math.sin(p.t * Math.PI) * 60;
+    g.fillStyle = "#fff"; g.fillRect(px + j() * 2, py + j() * 2, 8, 10); g.fillStyle = "#000"; g.fillRect(px + 2, py + 3, 4, 1); g.fillRect(px + 2, py + 6, 4, 1);
+  }
+  // Publikum
+  for (var c = 0; c < CROWD.length; c++) {
+    var h = CROWD[c], hy = h.y + (Math.random() < 0.5 ? -3 : 0);
+    ball(h.x, hy, 6, "#808080", "#000");
+    if (h.up) { ln(h.x - 5, hy, h.x - 8, hy - 13, "#808080", 2); ln(h.x + 5, hy, h.x + 8, hy - 13, "#808080", 2); }
+  }
+}
+drawConcert();
+concertTimer = setInterval(drawConcert, 130);
+
+var SHOUTS = [
+  "\"NIIIILS!!!\" - Die erste Setlist ist weg. (noch 2)",
+  "\"ZU-GA-BE! ZU-GA-BE!\" - Und noch eine. (noch 1)",
+  "Die letzte. Jemand tritt drauf. Bier läuft drüber."
+];
+$("throw").onclick = function () {
+  music();
+  if (thrown >= 3) { startForest(); return; }
+  flying.push({ t: 0, tx: [40, 280, 160][thrown] });
+  $("status").textContent = SHOUTS[thrown];
+  thrown++;
+  if (thrown === 3) setTimeout(function () {
+    $("status").textContent = "Moment. Auf den Zetteln stand noch was Wichtiges. Sie liegen irgendwo da unten zwischen den Beinen...";
+    $("throw").textContent = "Runter auf den Boden und suchen";
+  }, 1800);
+};
+
+/* =====================================================================
+   TEIL 2: DER BEINWALD (du kriechst, es ist dunkel)
+   ===================================================================== */
+var F = 160, CAM = 0.42, LEGH = 1.9, LEGW = 0.6, SIZE = 30, FOG = 9.5, LEVELS = 6;
+var P = { x: SIZE / 2, y: SIZE / 2, a: 0 }, legs = [], papers = [], keys = {}, bob = 0, found = 0, paused = false, sprites = [], vign = null, lastT = 0;
+
+function makeSprites() {
+  //            Hose       Schuh      Sohle      Muster
+  var V = [["#1a1a1a", "#111111", "#ffff00", "docs"], ["#2a4a9a", "#e8e8e8", "#ffffff", "jeans"], ["#a01010", "#111111", "#ffffff", "karo"],
+           ["#e0b090", "#111111", "#404040", "netz"], ["#707070", "#d01010", "#ffffff", "jeans"], ["#c8a020", "#111111", "#404040", "leo"],
+           ["#101010", "#303030", "#808080", "niete"], ["#7090d0", "#f0f0f0", "#d01010", "riss"]];
+  for (var v = 0; v < V.length; v++) {
+    var c = document.createElement("canvas"); c.width = 40; c.height = 128; var x = c.getContext("2d"), d = V[v];
+    for (var l = 0; l < 2; l++) {
+      var lx = l ? 23 : 4;
+      x.fillStyle = d[0]; x.fillRect(lx, 0, 13, 110);
+      x.fillStyle = "rgba(0,0,0,0.35)"; x.fillRect(lx, 0, 3, 110);              // Schatten
+      x.fillStyle = "rgba(255,255,255,0.18)"; x.fillRect(lx + 9, 0, 2, 110);    // Glanz
+      var yy;
+      if (d[3] === "karo") { x.fillStyle = "#000"; for (yy = 4; yy < 110; yy += 12) x.fillRect(lx, yy, 13, 2); x.fillRect(lx + 5, 0, 2, 110); x.fillStyle = "#ffff00"; for (yy = 10; yy < 110; yy += 12) x.fillRect(lx, yy, 13, 1); }
+      if (d[3] === "netz") { x.fillStyle = "#000"; for (yy = 0; yy < 110; yy += 5) for (var xx = 0; xx < 13; xx++) x.fillRect(lx + xx, yy + (xx % 5), 1, 1), x.fillRect(lx + xx, yy + 4 - (xx % 5), 1, 1); }
+      if (d[3] === "leo")  { x.fillStyle = "#000"; for (var q = 0; q < 30; q++) x.fillRect(lx + (rnd(0, 11) | 0), rnd(0, 108) | 0, 2, 2); }
+      if (d[3] === "niete"){ x.fillStyle = "#c0c0c0"; for (yy = 6; yy < 108; yy += 8) x.fillRect(lx + 11, yy, 1, 2); }
+      if (d[3] === "riss") { x.fillStyle = "#e0b090"; x.fillRect(lx + 2, 40 + l * 9, 9, 6); x.fillStyle = "#fff"; x.fillRect(lx + 2, 39 + l * 9, 9, 1); x.fillRect(lx + 2, 46 + l * 9, 9, 1); }
+      if (d[3] === "jeans"){ x.fillStyle = "rgba(255,255,255,0.3)"; x.fillRect(lx, 103, 13, 5); }
+      // Schuh
+      x.fillStyle = d[1]; x.fillRect(lx - 2, 108, 17, 16); x.fillRect(lx - 4, 116, 21, 8);
+      x.fillStyle = d[2]; x.fillRect(lx - 4, 124, 21, 3);
+      if (d[3] === "docs") { x.fillStyle = "#ffff00"; for (var st = lx - 3; st < lx + 16; st += 3) x.fillRect(st, 123, 2, 1); }
+      x.fillStyle = "#fff"; x.fillRect(lx + 4, 111, 5, 1); x.fillRect(lx + 4, 114, 5, 1);     // Schnuersenkel
+    }
+    var set = [];
+    for (var L = 0; L < LEVELS; L++) {
+      var k = document.createElement("canvas"); k.width = 40; k.height = 128; var kx = k.getContext("2d");
+      kx.drawImage(c, 0, 0); kx.globalCompositeOperation = "source-atop"; kx.fillStyle = "rgba(0,0,0," + (L / LEVELS) + ")"; kx.fillRect(0, 0, 40, 128);
+      set.push(k);
+    }
+    sprites.push(set);
+  }
+  vign = document.createElement("canvas"); vign.width = 320; vign.height = 200; var vx = vign.getContext("2d");
+  var gr = vx.createRadialGradient(160, 105, 50, 160, 105, 190);
+  gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,0.95)"); vx.fillStyle = gr; vx.fillRect(0, 0, 320, 200);
+}
+
+function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+
+function makeWorld() {
+  var tries = 0, i;
+  while (papers.length < 3 && tries++ < 5000) {
+    var p = { x: rnd(3, SIZE - 3), y: rnd(3, SIZE - 3), found: false, inv: INVOICES[papers.length] }, ok = dist(p, P) > 8;
+    for (i = 0; i < papers.length; i++) if (dist(p, papers[i]) < 9) ok = false;
+    if (ok) papers.push(p);
+  }
+  tries = 0;
+  while (legs.length < 300 && tries++ < 20000) {
+    var l = { x: rnd(0.5, SIZE - 0.5), y: rnd(0.5, SIZE - 0.5), v: (Math.random() * sprites.length) | 0, ph: rnd(0, 6), sp: rnd(5, 9) }, good = dist(l, P) > 1.6;
+    for (i = 0; i < papers.length && good; i++) if (dist(l, papers[i]) < 0.7) good = false;
+    for (i = 0; i < legs.length && good; i++) if (dist(l, legs[i]) < 0.85) good = false;
+    if (good) legs.push(l);
+  }
+}
+
+function blocked(x, y) {
+  if (x < 0.6 || y < 0.6 || x > SIZE - 0.6 || y > SIZE - 0.6) return 2;
+  for (var i = 0; i < legs.length; i++) { var dx = legs[i].x - x, dy = legs[i].y - y; if (dx * dx + dy * dy < 0.1) return 1; }
+  return 0;
+}
+
+function frame(t) {
+  requestAnimationFrame(frame);
+  var dt = Math.min(0.05, (t - lastT) / 1000 || 0); lastT = t;
+  var i;
+  if (!paused) {
+    if (keys.left) P.a -= 1.9 * dt;
+    if (keys.right) P.a += 1.9 * dt;
+    var mv = (keys.up ? 1 : 0) - (keys.down ? 0.7 : 0);
+    if (mv) {
+      var nx = P.x + Math.cos(P.a) * mv * 2.1 * dt, ny = P.y + Math.sin(P.a) * mv * 2.1 * dt, b;
+      if (!(b = blocked(nx, P.y))) P.x = nx; else if (b === 2) $("status").textContent = "Hier ist nur noch die Garderobe. Umdrehen.";
+      if (!(b = blocked(P.x, ny))) P.y = ny; else if (b === 2) $("status").textContent = "Hier ist nur noch die Garderobe. Umdrehen.";
+      bob += dt * 9;
+    }
+  }
+  var hz = 100 + Math.round(Math.sin(bob) * 3), ca = Math.cos(P.a), sa = Math.sin(P.a);
+  g.fillStyle = "#000"; g.fillRect(0, 0, 320, 200);
+  for (var y = hz; y < 200; y += 2) {                     // klebriger Boden
+    var fb = Math.min(70, (y - hz) * 0.8) | 0;
+    g.fillStyle = "rgb(" + fb + "," + ((fb * 0.75) | 0) + "," + ((fb * 0.55) | 0) + ")"; g.fillRect(0, y, 320, 2);
+  }
+  var list = [], near = 99, nearP = null;
+  for (i = 0; i < legs.length; i++) add(legs[i], 0);
+  for (i = 0; i < papers.length; i++) if (!papers[i].found) {
+    add(papers[i], 1);
+    var d = dist(papers[i], P); if (d < near) { near = d; nearP = papers[i]; }
+    if (d < 0.8 && !paused) pick(papers[i]);
+  }
+  function add(o, kind) {
+    var dx = o.x - P.x, dy = o.y - P.y, f = dx * ca + dy * sa;
+    if (f < 0.22 || f > FOG) return;
+    list.push({ o: o, f: f, s: -dx * sa + dy * ca, k: kind });
+  }
+  list.sort(function (a, b) { return b.f - a.f; });
+  for (i = 0; i < list.length; i++) {
+    var it = list[i], sc = F / it.f, cx = 160 + it.s * sc, by = hz + CAM * sc;
+    if (it.k === 0) {
+      var w = LEGW * sc, h = LEGH * sc;
+      if (cx + w < 0 || cx - w > 320) continue;
+      var hop = Math.abs(Math.sin(t / 1000 * it.o.sp + it.o.ph)) * 0.07 * sc;
+      var L = Math.min(LEVELS - 1, (it.f / FOG * LEVELS) | 0);
+      g.drawImage(sprites[it.o.v][L], Math.round(cx - w / 2), Math.round(by - h - hop), Math.round(w), Math.round(h));
+    } else {
+      var pw = 0.5 * sc, ph = Math.max(2, 0.14 * sc), br = Math.round(255 * (1 - it.f / FOG * 0.55));
+      if (Math.random() < 0.06) br = 255;
+      g.fillStyle = "rgb(" + br + "," + br + "," + ((br * 0.85) | 0) + ")";
+      g.beginPath(); g.moveTo(cx - pw * 0.38, by - ph); g.lineTo(cx + pw * 0.38, by - ph); g.lineTo(cx + pw / 2, by); g.lineTo(cx - pw / 2, by); g.fill();
+      if (ph > 8) { g.fillStyle = "#000"; for (var q = 1; q < 4; q++) g.fillRect(cx - pw * 0.3, by - ph + q * ph / 4.5, pw * 0.6, 1); }
+    }
+  }
+  g.drawImage(vign, 0, 0);
+  for (i = 0; i < 120; i++) { var n = (Math.random() * 90) | 0; g.fillStyle = "rgb(" + n + "," + n + "," + n + ")"; g.fillRect((Math.random() * 320) | 0, (Math.random() * 200) | 0, 1, 1); }
+  if (Math.random() < 0.02) { g.fillStyle = "rgba(255,255,255,0.08)"; g.fillRect(0, (Math.random() * 200) | 0, 320, 3); }
+  var peil = "FERTIG";
+  if (nearP) {
+    var da = Math.atan2(nearP.y - P.y, nearP.x - P.x) - P.a;
+    da = Math.abs(Math.atan2(Math.sin(da), Math.cos(da)));          // 0 = du guckst genau hin
+    peil = da < 0.22 ? "HEISS!!!" : da < 0.6 ? "WARM" : da < 1.4 ? "LAUWARM" : "KALT";
+    if (da < 0.6) peil += near < 3 ? " (ganz nah)" : " (" + Math.round(near * 2) + " Schritte)";
+  }
+  if ($("peil").textContent !== peil) { $("peil").textContent = peil; $("peil").style.color = peil.indexOf("HEISS") === 0 ? "#ff0000" : peil.indexOf("WARM") === 0 ? "#ff8000" : "#000080"; }
+}
+
+function startForest() {
+  clearInterval(concertTimer);
+  if (!sprites.length) makeSprites();
+  makeWorld();
+  $("ui1").style.display = "none"; $("ui2").style.display = "";
+  $("wintitle").textContent = "beinwald_final_ECHT.bmp";
+  $("status").textContent = "Du kriechst über den Boden. Überall Beine. Finde die 3 Setlisten. Dreh dich, bis die Blickrichtung HEISS ist, dann geradeaus.";
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Steuerung ---------- */
+var KEYMAP = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down", A: "left", D: "right", W: "up", S: "down" };
+addEventListener("keydown", function (e) { var k = KEYMAP[e.key]; if (k) { music(); keys[k] = true; if (e.key.indexOf("Arrow") === 0) e.preventDefault(); } });
+addEventListener("keyup", function (e) { var k = KEYMAP[e.key]; if (k) keys[k] = false; });
+function hold(el, getKey) {
+  var cur = null, up = function () { if (cur) keys[cur] = false; cur = null; };
+  el.addEventListener("pointerdown", function (e) { e.preventDefault(); music(); up(); cur = getKey(e); if (cur) keys[cur] = true; });
+  el.addEventListener("pointerup", up); el.addEventListener("pointerleave", up); el.addEventListener("pointercancel", up);
+  el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+}
+var bs = document.querySelectorAll("[data-k]");
+for (var bi = 0; bi < bs.length; bi++) (function (b) { hold(b, function () { return b.getAttribute("data-k"); }); })(bs[bi]);
+hold(cv, function (e) {
+  if ($("ui2").style.display === "none") return null;
+  var r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
+  return fx < 0.33 ? "left" : fx > 0.67 ? "right" : "up";
+});
+
+/* ---------- Dialoge ---------- */
+var FONT = '<font face="MS Sans Serif, Arial, sans-serif" size="2" color="#000000">';
+function pick(p) {
+  p.found = true; found++; paused = true; keys = {};
+  $("cnt").textContent = found; $("invcnt").textContent = found;
+  var v = p.inv;
+  if (found === 1) $("inv").innerHTML = "";
+  $("inv").insertAdjacentHTML("beforeend", "<b>[" + found + "]</b> Rechnung Nr. " + v.nr + " - " + v.gig + " - " + v.eur + ',- EUR &nbsp; <a href="' + v.file + '" download><b>[ herunterladen ]</b></a><br>');
+  $("dtitle").textContent = "Setlist.exe - Fehler";
+  $("dbody").innerHTML = FONT +
+    "Du hebst die Setlist auf.<br><br><b>Moment.</b> Das ist gar keine Setlist.<br><br>" +
+    '<center><font face="Impact, Arial Black, sans-serif" size="6" color="#FF0000">RECHNUNG</font><br>' +
+    "Nr. " + v.nr + "<br><b>Bass bei: " + v.gig + "</b><br>" +
+    '<font face="Comic Sans MS, cursive" size="6" color="#0000FF"><b>' + v.eur + ",- EUR</b></font><br><br>" +
+    '<a href="' + v.file + '" download><b>&gt;&gt; Rechnung herunterladen (PDF) &lt;&lt;</b></a></center></font>';
+  $("dlg").style.display = "table";
+  $("status").textContent = found === 1 ? "1 von 3. Du fühlst dich beobachtet. (Es ist das Finanzamt.)" : found === 2 ? "2 von 3. Die Beine kommen näher." : "Alle 3 gefunden.";
+}
+function finale() {
+  var sum = 0, links = "";
+  for (var i = 0; i < INVOICES.length; i++) {
+    sum += INVOICES[i].eur;
+    links += '<a href="' + INVOICES[i].file + '" download>Rechnung ' + INVOICES[i].nr + " - " + INVOICES[i].gig + " (" + INVOICES[i].eur + ",- EUR)</a><br>";
+  }
+  $("dtitle").textContent = "Sie haben 3 neue Rechnungen";
+  $("dbody").innerHTML = FONT +
+    '<center><font face="Comic Sans MS, cursive" size="4" color="#FF00FF"><b class="blink">!!! GEWONNEN !!!</b></font><br><br>' +
+    "Du hast alle 3 Setlisten gefunden.<br>Leider waren es Rechnungen.<br><br>" +
+    '<font face="Impact, Arial Black, sans-serif" size="6" color="#FF0000">' + sum + ",- EUR</font><br><br></center>" +
+    links + "<br><center>Die IBAN steht drauf.<br>Danke, Chef!<br><i>- dein Bassist</i></center></font>";
+  finaleShown = true;
+}
+var finaleShown = false;
+$("dok").onclick = function () {
+  if (found === 3 && !finaleShown) { finale(); return; }
+  $("dlg").style.display = "none"; paused = false;
+  if (finaleShown) $("status").textContent = "Du kannst jetzt gehen. Oder weiter durch die Beine kriechen. Dein Leben.";
+};
+</script>
+</body>
+</html>

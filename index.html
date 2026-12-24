@@ -120,13 +120,22 @@ var INVOICES = [
 
 /* ---------- Ton: der Song ---------- */
 var SONGS = ["wellblech.mp3", "222.mp3", "himmel-ueber-berlin.mp3", "zu-mir-in-der-nacht.mp3"], songNo = 0;
-var soundOn = true, song = new Audio(SONGS[0]);
+var soundOn = true, song = new Audio(SONGS[0]), playing = false, lastTry = 0;
 song.preload = "auto";
-function nextSong() { songNo = (songNo + 1) % SONGS.length; song.src = SONGS[songNo]; music(); }
-song.addEventListener("ended", nextSong); song.addEventListener("error", function () { setTimeout(nextSong, 1000); });
-function music() { if (soundOn && song.paused) { var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+song.addEventListener("playing", function () { playing = true; });
+song.addEventListener("pause", function () { playing = false; });
+song.addEventListener("ended", function () { playing = false; nextSong(); });
+song.addEventListener("error", function () { playing = false; setTimeout(nextSong, 1000); });
+// Bei JEDEM Klick/Tipp/Tastendruck: laeuft der Song noch nicht wirklich, dann einmal aus und wieder an.
+function music() {
+  if (!soundOn || playing) return;
+  var now = Date.now(); if (now - lastTry < 700) return; lastTry = now;
+  try { if (!song.paused) song.pause(); var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+}
+function nextSong() { songNo = (songNo + 1) % SONGS.length; song.src = SONGS[songNo]; playing = false; lastTry = 0; music(); }
+["click", "touchend", "pointerup", "keydown"].forEach(function (ev) { document.addEventListener(ev, music, true); });
 $("snd").onclick = function (e) {
-  e.preventDefault(); soundOn = !soundOn; if (soundOn) music(); else song.pause();
+  e.preventDefault(); soundOn = !soundOn; if (soundOn) { lastTry = 0; music(); } else song.pause();
   this.firstChild.textContent = "[ Ton: " + (soundOn ? "AN" : "AUS") + " ]";
 };
 
